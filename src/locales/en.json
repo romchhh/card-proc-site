@@ -275,6 +275,7 @@
     "successTitle": "Thank you!",
     "successText": "We will contact you shortly.",
     "error": "Could not send your request. Please try again or contact us on Telegram.",
+    "rateLimit": "Too many requests from this address. Wait a few minutes or message us on Telegram.",
     "modalTitle": "Leave your contacts — we’ll get back to you today",
     "modalNameLabel": "What’s your name?",
     "modalNamePlaceholder": "Type your name here",

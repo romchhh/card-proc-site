@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import {
@@ -27,6 +27,16 @@ type FormState = {
 type FieldErrors = Partial<Record<'name' | 'telegram' | 'whatsapp' | 'email', string>>
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
+
+type Challenge = { ts: number; nonce: string; sig: string }
+
+async function fetchChallenge(): Promise<Challenge> {
+  const res = await fetch('/api/contact', { method: 'GET', cache: 'no-store' })
+  if (!res.ok) throw new Error('challenge failed')
+  const data = (await res.json()) as Challenge
+  if (!data?.ts || !data?.nonce || !data?.sig) throw new Error('challenge failed')
+  return data
+}
 
 const EMPTY: FormState = {
   name: '',
@@ -90,6 +100,10 @@ export default function ContactForm({ modal = false, onSuccess }: { modal?: bool
   const [nationalPhone, setNationalPhone] = useState('')
   const [errors, setErrors] = useState<FieldErrors>({})
   const [status, setStatus] = useState<Status>('idle')
+  const [challenge, setChallenge] = useState<Challenge | null>(null)
+  const [honeypot, setHoneypot] = useState('')
+  const [errorKind, setErrorKind] = useState<'generic' | 'rate'>('generic')
+  const honeypotId = modal ? 'contact-website-modal' : 'contact-website'
 
   const setText =
     (key: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -122,6 +136,20 @@ export default function ContactForm({ modal = false, onSuccess }: { modal?: bool
     })
   }
 
+  useEffect(() => {
+    let cancelled = false
+    fetchChallenge()
+      .then((data) => {
+        if (!cancelled) setChallenge(data)
+      })
+      .catch(() => {
+        if (!cancelled) setChallenge(null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
   const validate = (phoneValue: string): FieldErrors => {
     const next: FieldErrors = {}
     if (!form.name.trim()) next.name = t('contact.errors.name')
@@ -141,8 +169,14 @@ export default function ContactForm({ modal = false, onSuccess }: { modal?: bool
     if (Object.keys(nextErrors).length > 0) return
 
     setStatus('loading')
+    setErrorKind('generic')
 
     try {
+      let token = challenge
+      if (!token) token = await fetchChallenge()
+      const waitMs = 2100 - (Date.now() - token.ts)
+      if (waitMs > 0) await new Promise((resolve) => setTimeout(resolve, waitMs))
+
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -153,18 +187,28 @@ export default function ContactForm({ modal = false, onSuccess }: { modal?: bool
           email: form.email.trim() || undefined,
           comment: form.comment,
           source: leadSource(modal, pathname),
+          fax: honeypot,
+          challenge: token,
         }),
       })
 
+      if (res.status === 429) {
+        setErrorKind('rate')
+        throw new Error('rate limited')
+      }
       if (!res.ok) throw new Error('submit failed')
 
       setStatus('success')
       setForm(EMPTY)
+      setHoneypot('')
       setNationalPhone('')
       setDialCode(initialDial)
       onSuccess?.()
     } catch {
       setStatus('error')
+      fetchChallenge()
+        .then(setChallenge)
+        .catch(() => setChallenge(null))
     }
   }
 
@@ -191,9 +235,25 @@ export default function ContactForm({ modal = false, onSuccess }: { modal?: bool
     )
   }
 
+  const honeypotField = (
+    <div className={styles.hp} aria-hidden="true">
+      <label htmlFor={honeypotId}>Website</label>
+      <input
+        id={honeypotId}
+        type="text"
+        name="fax"
+        tabIndex={-1}
+        autoComplete="off"
+        value={honeypot}
+        onChange={(e) => setHoneypot(e.target.value)}
+      />
+    </div>
+  )
+
   if (modal) {
     return (
       <form className={`${styles.form} ${styles.formModal}`} onSubmit={handleSubmit} noValidate>
+        {honeypotField}
         <div className={`${styles.floatField} ${errors.name ? styles.floatInvalid : ''}`}>
           <label htmlFor="contact-name">{t('contact.modalNameLabel')}</label>
           <input
@@ -298,7 +358,7 @@ export default function ContactForm({ modal = false, onSuccess }: { modal?: bool
 
         {status === 'error' && (
           <p className={styles.error} role="alert">
-            {t('contact.error')}
+            {errorKind === 'rate' ? t('contact.rateLimit') : t('contact.error')}
           </p>
         )}
 
@@ -316,6 +376,7 @@ export default function ContactForm({ modal = false, onSuccess }: { modal?: bool
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      {honeypotField}
       <div className={styles.field}>
         <label htmlFor="contact-name">
           {t('contact.name')} <span className={styles.req}>*</span>
@@ -408,7 +469,7 @@ export default function ContactForm({ modal = false, onSuccess }: { modal?: bool
 
       {status === 'error' && (
         <p className={styles.error} role="alert">
-          {t('contact.error')}
+          {errorKind === 'rate' ? t('contact.rateLimit') : t('contact.error')}
         </p>
       )}
 

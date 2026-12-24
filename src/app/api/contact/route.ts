@@ -1,5 +1,17 @@
 import { NextResponse } from 'next/server'
 import { isValidEmail, isValidTelegram, isValidWhatsapp } from '@/lib/contact-fields'
+import {
+  clientIp,
+  honeypotTripped,
+  isAllowedOrigin,
+  isDuplicateLead,
+  issueChallenge,
+  looksLikeSpam,
+  limitChallenge,
+  limitSubmit,
+  verifyChallenge,
+  type GuardFail,
+} from '@/lib/contact-guard'
 import { isTelegramConfigured, sendLeadToTelegram } from '@/lib/telegram'
 
 const MAX_NAME = 120
@@ -7,6 +19,7 @@ const MAX_CONTACT = 80
 const MAX_EMAIL = 120
 const MAX_COMMENT = 2000
 const MAX_SOURCE = 120
+const MAX_BODY = 8_000
 
 type ContactBody = {
   name?: string
@@ -17,6 +30,9 @@ type ContactBody = {
   phone?: string
   comment?: string
   source?: string
+  website?: string
+  fax?: string
+  challenge?: unknown
 }
 
 function trimField(value: unknown, max: number): string {
@@ -29,18 +45,66 @@ function normalizeSource(raw: string): string {
   return cleaned || 'unknown'
 }
 
+function fail(result: GuardFail) {
+  const headers = result.retryAfter ? { 'Retry-After': String(result.retryAfter) } : undefined
+  return NextResponse.json({ error: result.error }, { status: result.status, headers })
+}
+
+export async function GET(request: Request) {
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  }
+
+  const limited = limitChallenge(clientIp(request))
+  if (!limited.ok) return fail(limited)
+
+  return NextResponse.json(issueChallenge(), {
+    headers: { 'Cache-Control': 'no-store' },
+  })
+}
+
 export async function POST(request: Request) {
   if (!isTelegramConfigured()) {
     return NextResponse.json({ error: 'Service unavailable' }, { status: 503 })
   }
 
-  let body: ContactBody
+  if (!isAllowedOrigin(request, { require: true })) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  }
 
+  const contentType = request.headers.get('content-type') ?? ''
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return NextResponse.json({ error: 'Invalid request' }, { status: 415 })
+  }
+
+  const ip = clientIp(request)
+  const limited = limitSubmit(ip)
+  if (!limited.ok) return fail(limited)
+
+  let raw: string
   try {
-    body = await request.json()
+    raw = await request.text()
   } catch {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
   }
+
+  if (raw.length > MAX_BODY) {
+    return NextResponse.json({ error: 'Invalid request' }, { status: 413 })
+  }
+
+  let body: ContactBody
+  try {
+    body = JSON.parse(raw) as ContactBody
+  } catch {
+    return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
+  }
+
+  if (honeypotTripped(body.website) || honeypotTripped(body.fax)) {
+    return NextResponse.json({ ok: true })
+  }
+
+  const challenge = verifyChallenge(body.challenge)
+  if (!challenge.ok) return fail(challenge)
 
   const name = trimField(body.name, MAX_NAME)
   const telegram = trimField(body.telegram ?? body.phone, MAX_CONTACT)
@@ -58,6 +122,14 @@ export async function POST(request: Request) {
 
   if (!isValidEmail(email)) {
     return NextResponse.json({ error: 'Invalid email' }, { status: 400 })
+  }
+
+  if (looksLikeSpam(name, comment)) {
+    return NextResponse.json({ ok: true })
+  }
+
+  if (isDuplicateLead(ip, telegram, whatsapp)) {
+    return NextResponse.json({ ok: true })
   }
 
   const sent = await sendLeadToTelegram({
