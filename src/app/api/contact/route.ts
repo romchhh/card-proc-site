@@ -6,6 +6,7 @@ import {
   isAllowedOrigin,
   isDuplicateLead,
   issueChallenge,
+  looksLikeProbe,
   looksLikeSpam,
   limitChallenge,
   limitSubmit,
@@ -124,7 +125,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid email' }, { status: 400 })
   }
 
-  if (looksLikeSpam(name, comment)) {
+  if (looksLikeSpam(name, comment) || looksLikeProbe({ name, telegram, whatsapp, email, comment })) {
     return NextResponse.json({ ok: true })
   }
 

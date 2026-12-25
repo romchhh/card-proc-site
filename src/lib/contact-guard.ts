@@ -2,12 +2,12 @@ import { createHmac, randomBytes, timingSafeEqual } from 'crypto'
 
 const TOKEN_TTL_MS = 2 * 60 * 60 * 1000
 const TOKEN_MIN_AGE_MS = 2_000
-const BURST_MS = 20_000
+const BURST_MS = 60_000
 const WINDOW_MS = 15 * 60 * 1000
 const DAY_MS = 24 * 60 * 60 * 1000
-const MAX_PER_WINDOW = 5
-const MAX_PER_DAY = 12
-const MAX_CHALLENGE_PER_WINDOW = 30
+const MAX_PER_WINDOW = 3
+const MAX_PER_DAY = 6
+const MAX_CHALLENGE_PER_WINDOW = 20
 const DUPLICATE_MS = 10 * 60 * 1000
 
 type HitStore = Map<string, number[]>
@@ -211,6 +211,35 @@ export function looksLikeSpam(name: string, comment: string): boolean {
   const urls = blob.match(/https?:\/\/|www\./gi) ?? []
   if (urls.length >= 3) return true
   if (/(viagra|casino|crypto\s*giveaway|seo\s*backlink)/i.test(blob)) return true
+  return false
+}
+
+/**
+ * Automated scanners fill the real form in a browser, so honeypot/token pass.
+ * Drop obvious validation probes before they reach Telegram.
+ */
+export function looksLikeProbe(input: {
+  name: string
+  telegram: string
+  whatsapp: string
+  email: string
+  comment: string
+}): boolean {
+  const blob = `${input.name} ${input.telegram} ${input.email} ${input.comment}`.toLowerCase()
+  const digits = input.whatsapp.replace(/\D/g, '')
+  const placeholderPhone = /0{6,}$/.test(digits) || /^3800+$/.test(digits)
+
+  if (/(test-security|security[_-]?test|security validation|benign (test|baseline)|authorized (security|validation)|please ignore)/i.test(blob)) {
+    return true
+  }
+  if (/\bsec-test\b|\btest-i\d+/i.test(blob)) return true
+  if (/@(example\.com|example\.org|mailinator\.com)\b/i.test(input.email) && placeholderPhone) {
+    return true
+  }
+  if (placeholderPhone && /security|probe|scanner|pentest/i.test(blob)) return true
+  if (/(\bunion\b.+\bselect\b|\bsleep\s*\(|\bor\b\s+1\s*=\s*1|--\s*-|\/\*|\bwaitfor\b)/i.test(input.comment)) {
+    return true
+  }
   return false
 }
 

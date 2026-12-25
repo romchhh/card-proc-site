@@ -50,7 +50,10 @@ export function isValidTelegram(value: string): boolean {
 
 export function isValidWhatsapp(value: string): boolean {
   const digits = digitsOnly(value)
-  return digits.length >= 10 && digits.length <= 15
+  if (digits.length < 10 || digits.length > 15) return false
+  // Reject placeholder numbers like +380000000000 used by scanners
+  if (/^(\d)\1+$/.test(digits.slice(-9))) return false
+  return true
 }
 
 export function isValidEmail(value: string): boolean {
