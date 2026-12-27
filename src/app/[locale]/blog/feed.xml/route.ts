@@ -40,7 +40,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
       const title = escapeXml(view.title)
       const description = escapeXml(view.excerpt)
       const category = escapeXml(view.category)
-      const image = escapeXml(absoluteUrl(post.image))
+      const image = escapeXml(absoluteUrl(view.image))
 
       return `<item>
   <title>${title}</title>

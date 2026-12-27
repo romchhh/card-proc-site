@@ -1,4 +1,5 @@
 import blogData from '@/data/blog.json'
+import { getLocalBlogImage } from './blog-media'
 import { isValidServiceSlug, type ServiceSlug } from './services'
 
 export type BlogLocalePost = {
@@ -34,7 +35,7 @@ export function localizePost(post: BlogPost, locale: BlogLocale): BlogPostView {
   return {
     slug: post.slug,
     date: post.date,
-    image: post.image,
+    image: getLocalBlogImage(post.slug, post.image),
     ...copy,
   }
 }

@@ -109,7 +109,7 @@ export function buildBlogPostingJsonLd(post: BlogPost, locale: BlogLocale = 'ru'
     '@id': `${url}#article`,
     headline: view.title,
     description: view.excerpt,
-    image: [getPostImageUrl(post.image)],
+    image: [getPostImageUrl(view.image)],
     datePublished: post.date,
     dateModified: post.date,
     author: {

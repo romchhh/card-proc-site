@@ -19,6 +19,7 @@ import {
 } from '@/lib/i18n/labels'
 import { absoluteUrl, buildBreadcrumbJsonLd, buildGraphJsonLd, buildPageMetadata, buildWebPageJsonLd } from '@/lib/seo'
 import { getAllLandings, getLandingView, getLandingsByGroup } from '@/lib/landings'
+import { isIndexedLandingSlug } from '@/lib/seo-index'
 import { SERVICE_SLUGS, getServiceBySlug, getServiceView } from '@/lib/services'
 import { siteConfig } from '@/lib/site'
 import styles from './page.module.css'
@@ -56,14 +57,18 @@ export default async function SiteMapPage({ params }: Props) {
     title: localizePost(post, locale).title,
   }))
 
-  const jurisdictions = getLandingsByGroup('jurisdictions').map((landing) => ({
-    path: landing.path,
-    title: getLandingView(landing, locale).h1,
-  }))
-  const niches = getLandingsByGroup('niches').map((landing) => ({
-    path: landing.path,
-    title: getLandingView(landing, locale).h1,
-  }))
+  const jurisdictions = getLandingsByGroup('jurisdictions')
+    .filter((landing) => isIndexedLandingSlug(landing.slug))
+    .map((landing) => ({
+      path: landing.path,
+      title: getLandingView(landing, locale).h1,
+    }))
+  const niches = getLandingsByGroup('niches')
+    .filter((landing) => isIndexedLandingSlug(landing.slug))
+    .map((landing) => ({
+      path: landing.path,
+      title: getLandingView(landing, locale).h1,
+    }))
   const solutions = getLandingsByGroup('solutions').map((landing) => ({
     path: landing.path,
     title: getLandingView(landing, locale).h1,
@@ -103,10 +108,12 @@ export default async function SiteMapPage({ params }: Props) {
       name: service.title,
       path: `/services/${service.slug}`,
     })),
-    ...getAllLandings().map((landing) => ({
-      name: getLandingView(landing, locale).h1,
-      path: landing.path,
-    })),
+    ...getAllLandings()
+      .filter((landing) => isIndexedLandingSlug(landing.slug))
+      .map((landing) => ({
+        name: getLandingView(landing, locale).h1,
+        path: landing.path,
+      })),
     { name: labelBlog(locale), path: '/blog' },
     ...posts.map((post) => ({
       name: post.title,

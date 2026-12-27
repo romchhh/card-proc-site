@@ -1,4 +1,5 @@
 import { Montserrat } from 'next/font/google'
+import GoogleAnalytics from './GoogleAnalytics'
 import Providers from './Providers'
 import { localeHtmlLang, type Locale } from '@/lib/i18n/config'
 
@@ -24,6 +25,7 @@ export default function SiteHtmlShell({ locale, children }: Props) {
       </head>
       <body className={montserrat.className}>
         <Providers>{children}</Providers>
+        <GoogleAnalytics />
       </body>
     </html>
   )

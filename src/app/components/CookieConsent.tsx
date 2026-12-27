@@ -30,6 +30,7 @@ export default function CookieConsent() {
     } catch {
       /* ignore quota / private mode */
     }
+    window.dispatchEvent(new Event('wop-cookie-consent'))
     setVisible(false)
   }
 

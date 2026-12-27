@@ -21,6 +21,7 @@ const FaqSection = dynamic(() => import('../components/FaqSection'))
 const ContactSection = dynamic(() => import('../components/ContactSection'))
 const SeoTextSection = dynamic(() => import('../components/SeoTextSection'))
 const HomeDirectoriesSection = dynamic(() => import('../components/HomeDirectoriesSection'))
+const HomeCasesSection = dynamic(() => import('../components/HomeCasesSection'))
 const TrustStrip = dynamic(() => import('../components/TrustStrip'))
 const HomePricingSection = dynamic(() => import('../components/HomePricingSection'))
 
@@ -60,6 +61,7 @@ export default async function Home({ params }: Props) {
         <AccountsSection />
         <ScrollReveal><SpecialistsSection /></ScrollReveal>
         <ScrollReveal delay={40}><ClientsSection /></ScrollReveal>
+        <HomeCasesSection locale={locale} />
         <ScrollReveal delay={40}><FaqSection /></ScrollReveal>
         <ScrollReveal delay={40}><ContactSection /></ScrollReveal>
         <SeoTextSection />
