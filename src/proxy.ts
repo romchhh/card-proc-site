@@ -6,7 +6,8 @@ import {
   prefersMarkdown,
   robotsTxtBody,
 } from '@/lib/agent-discovery'
-import { defaultLocale, isValidLocale } from '@/lib/i18n/config'
+import { isValidLocale } from '@/lib/i18n/config'
+import { localeFromAcceptLanguage } from '@/lib/locale-negotiate'
 
 const CANONICAL_HOST = 'wayofprocessing.com'
 
@@ -38,7 +39,7 @@ export function proxy(request: NextRequest) {
     })
   }
 
-  // Locale homes only — bare `/` still redirects to defaultLocale below.
+  // Locale homes only — bare `/` is language-negotiated below.
   if (pathname !== '/' && HOME_PATHS.has(pathname)) {
     const accept = request.headers.get('accept')
     if (prefersMarkdown(accept)) {
@@ -60,9 +61,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.next()
   }
 
+  const locale = localeFromAcceptLanguage(request.headers.get('accept-language'))
   const url = request.nextUrl.clone()
-  url.pathname = pathname === '/' ? `/${defaultLocale}` : `/${defaultLocale}${pathname}`
-  return NextResponse.redirect(url, 308)
+  url.pathname = pathname === '/' ? `/${locale}` : `/${locale}${pathname}`
+  const response = NextResponse.redirect(url, 301)
+  response.headers.set('Vary', 'Accept-Language')
+  return response
 }
 
 export const config = {

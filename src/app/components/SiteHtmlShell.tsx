@@ -1,6 +1,6 @@
 import { Montserrat } from 'next/font/google'
 import Providers from './Providers'
-import type { Locale } from '@/lib/i18n/config'
+import { localeHtmlLang, type Locale } from '@/lib/i18n/config'
 
 const montserrat = Montserrat({
   subsets: ['latin', 'cyrillic'],
@@ -15,7 +15,7 @@ type Props = {
 
 export default function SiteHtmlShell({ locale, children }: Props) {
   return (
-    <html lang={locale} className={montserrat.variable} suppressHydrationWarning>
+    <html lang={localeHtmlLang(locale)} className={montserrat.variable} suppressHydrationWarning>
       <head>
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         <link rel="alternate" type="text/plain" href="/ai.txt" title="AI information" />

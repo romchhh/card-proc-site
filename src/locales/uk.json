@@ -254,8 +254,9 @@
     "ctaText": "Залиште заявку — розповімо про тарифи, строки та підберемо рішення під вашу нішу. Безкоштовна консультація експерта.",
     "ctaButton": "Залишити заявку",
     "relatedServices": "Послуги за темою",
+    "relatedCatalogs": "Ніші, країни і рішення",
     "inlineServicesLead": "Із цього питання дивіться:",
-    "authorByline": "Автор: редакція WayOfProcessing, консультанти з процесингу. Опубліковано: {{published}}. Оновлено: {{updated}}. Перевірено за документацією Stripe: {{reviewed}}.",
+    "authorByline": "Автор: редакція WayOfProcessing. Посада: консультанти з платіжного процесингу MSM Financial Consultancy Limited. Опубліковано: {{published}}. Оновлено: {{updated}}. Перевірено за документацією Stripe: {{reviewed}}.",
     "authorPolicy": "Редакційна політика"
   },
   "contact": {

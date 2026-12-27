@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { localePath, pickLocaleCopy, type Locale } from '@/lib/i18n/config'
 import { labelAbout, labelMainPages, labelSiteMap } from '@/lib/i18n/labels'
 import { getLandingView, getLandingsByGroup } from '@/lib/landings'
+import { isIndexedLandingSlug } from '@/lib/seo-index'
 import { SERVICE_SLUGS, getServiceBySlug, getServiceView } from '@/lib/services'
 import styles from './PriorityLinks.module.css'
 
@@ -17,8 +18,10 @@ export default function PriorityLinks({ locale }: Props) {
     return { slug, title: view.h1 }
   }).filter(Boolean) as { slug: string; title: string }[]
 
-  const jurisdictions = getLandingsByGroup('jurisdictions')
-  const niches = getLandingsByGroup('niches')
+  const jurisdictions = getLandingsByGroup('jurisdictions').filter((landing) =>
+    isIndexedLandingSlug(landing.slug),
+  )
+  const niches = getLandingsByGroup('niches').filter((landing) => isIndexedLandingSlug(landing.slug))
   const solutions = getLandingsByGroup('solutions')
 
   const coreLinks = [

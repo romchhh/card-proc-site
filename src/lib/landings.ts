@@ -1,5 +1,6 @@
 import landingsData from '@/data/landings.json'
 import type { Locale } from './i18n/config'
+import { isIndexedLandingSlug } from './seo-index'
 
 export type LandingGroup = 'jurisdictions' | 'niches' | 'solutions'
 
@@ -119,7 +120,9 @@ export function getRelatedLandings(landing: Landing, locale: Locale): { path: st
   const related: { path: string; title: string; lead: string }[] = []
 
   if (landing.group === 'jurisdictions') {
-    const peers = getLandingsByGroup('jurisdictions').filter((item) => item.slug !== landing.slug)
+    const peers = getLandingsByGroup('jurisdictions').filter(
+      (item) => item.slug !== landing.slug && isIndexedLandingSlug(item.slug),
+    )
     for (const peer of peers) {
       const peerView = getLandingView(peer, locale)
       related.push({ path: peer.path, title: peerView.h1, lead: peerView.lead })
@@ -132,7 +135,9 @@ export function getRelatedLandings(landing: Landing, locale: Locale): { path: st
   }
 
   if (landing.group === 'niches') {
-    const peers = getLandingsByGroup('niches').filter((item) => item.slug !== landing.slug).slice(0, 4)
+    const peers = getLandingsByGroup('niches')
+      .filter((item) => item.slug !== landing.slug && isIndexedLandingSlug(item.slug))
+      .slice(0, 4)
     for (const peer of peers) {
       const peerView = getLandingView(peer, locale)
       related.push({ path: peer.path, title: peerView.h1, lead: peerView.lead })

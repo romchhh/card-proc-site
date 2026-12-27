@@ -4,7 +4,7 @@
       "slug": "stripe-account-rent",
       "ru": {
         "meta": {
-          "title": "Merchant-аккаунт Stripe для быстрого старта | WayOfProcessing",
+          "title": "Merchant-аккаунт Stripe для старта | WayOfProcessing",
           "description": "Merchant-аккаунт Stripe для теста воронки и быстрого запуска: CRM, routing, схема выплат. Решение о проверках принимает Stripe.",
           "keywords": []
         },

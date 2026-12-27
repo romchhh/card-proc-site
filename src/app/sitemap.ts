@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/blog'
-import { HOME_UPDATED, LANDINGS_UPDATED, PRIVACY_UPDATED, SERVICES_UPDATED } from '@/lib/content-dates'
+import { HOME_UPDATED, LANDINGS_UPDATED, SERVICES_UPDATED } from '@/lib/content-dates'
 import { isIndexBlogSlug, isIndexedLandingSlug } from '@/lib/seo-index'
 import { getAllLandings } from '@/lib/landings'
 import { SERVICE_SLUGS } from '@/lib/services'
@@ -21,19 +21,19 @@ const staticPaths = [
   '/niches',
   '/blog',
   '/site-map',
-  '/privacy',
-  '/terms',
-  '/disclaimer',
 ] as const
 
 function localizedSitemapEntry(
   path: string,
   locale: Locale,
   lastModified: Date,
+  priority: number,
 ) {
   return {
     url: `${siteConfig.url}${localePath(path, locale)}`,
     lastModified,
+    changeFrequency: 'weekly' as const,
+    priority,
     alternates: {
       languages: buildHreflangLanguages(path),
     },
@@ -46,31 +46,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const landingsUpdated = new Date(LANDINGS_UPDATED)
   const servicesUpdated = new Date(SERVICES_UPDATED)
   const homeUpdated = new Date(HOME_UPDATED)
-  const privacyUpdated = new Date(PRIVACY_UPDATED)
 
   const staticEntries = locales.flatMap((locale) =>
     staticPaths.map((path) => {
       const lastModified =
         path === '/blog'
           ? latestPostDate
-          : path === '/privacy' || path === '/terms' || path === '/disclaimer'
-            ? privacyUpdated
-            : path === '/jurisdictions' ||
-                path === '/niches' ||
-                path === '/solutions' ||
-                path === '/site-map'
-              ? landingsUpdated
-              : path === '/services' || path === '/compare/rent-vs-buy'
-                ? servicesUpdated
-                : homeUpdated
+          : path === '/jurisdictions' ||
+              path === '/niches' ||
+              path === '/solutions' ||
+              path === '/site-map'
+            ? landingsUpdated
+            : path === '/services' || path === '/compare/rent-vs-buy'
+              ? servicesUpdated
+              : homeUpdated
 
-      return localizedSitemapEntry(path, locale, lastModified)
+      const priority = path === '/' ? 1 : path === '/site-map' ? 0.4 : 0.8
+      return localizedSitemapEntry(path, locale, lastModified, priority)
     }),
   )
 
   const serviceEntries = locales.flatMap((locale) =>
     SERVICE_SLUGS.map((slug) =>
-      localizedSitemapEntry(`/services/${slug}`, locale, servicesUpdated),
+      localizedSitemapEntry(`/services/${slug}`, locale, servicesUpdated, 0.9),
     ),
   )
 
@@ -78,7 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     getAllLandings()
       .filter((landing) => isIndexedLandingSlug(landing.slug))
       .map((landing) =>
-        localizedSitemapEntry(landing.path, locale, landingsUpdated),
+        localizedSitemapEntry(landing.path, locale, landingsUpdated, 0.7),
       ),
   )
 
@@ -86,7 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     posts
       .filter((post) => isIndexBlogSlug(post.slug))
       .map((post) =>
-        localizedSitemapEntry(`/blog/${post.slug}`, locale, new Date(post.date)),
+        localizedSitemapEntry(`/blog/${post.slug}`, locale, new Date(post.date), 0.6),
       ),
   )
 

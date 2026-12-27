@@ -45,7 +45,9 @@ export function localeOgLocale(locale: Locale): string {
 }
 
 export function localeHtmlLang(locale: Locale): string {
-  return locale
+  if (locale === 'en') return 'en-US'
+  if (locale === 'uk') return 'uk-UA'
+  return 'ru-RU'
 }
 
 export function localeDateTag(locale: Locale): string {

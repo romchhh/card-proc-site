@@ -9,6 +9,7 @@ import HowWeWorkSection from '../components/HowWeWorkSection'
 import Footer from '../components/Footer'
 import ScrollReveal from '../components/ScrollReveal'
 import JsonLd from '../components/JsonLd'
+import PriorityLinks from '../components/seo/PriorityLinks'
 import { isValidLocale, type Locale } from '@/lib/i18n/config'
 import { buildPageMetadata } from '@/lib/seo'
 import { siteDescription, siteTitle } from '@/lib/site'
@@ -63,6 +64,7 @@ export default async function Home({ params }: Props) {
         <ScrollReveal delay={40}><ContactSection /></ScrollReveal>
         <SeoTextSection />
       </main>
+      <PriorityLinks locale={locale} />
       <Footer />
     </>
   )

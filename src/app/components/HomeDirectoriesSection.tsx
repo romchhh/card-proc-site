@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 import { getLandingsByGroup, getLandingView } from '@/lib/landings'
+import { isIndexedLandingSlug } from '@/lib/seo-index'
 import { useLocale, useLocalizedPath } from '@/lib/i18n/use-locale'
 import styles from './HomeDirectoriesSection.module.css'
 
@@ -39,8 +40,8 @@ export default function HomeDirectoriesSection() {
   const { t } = useTranslation()
   const locale = useLocale()
   const lp = useLocalizedPath()
-  const countries = getLandingsByGroup('jurisdictions')
-  const niches = getLandingsByGroup('niches')
+  const countries = getLandingsByGroup('jurisdictions').filter((item) => isIndexedLandingSlug(item.slug))
+  const niches = getLandingsByGroup('niches').filter((item) => isIndexedLandingSlug(item.slug))
   const solutions = getLandingsByGroup('solutions')
 
   return (
@@ -109,6 +110,9 @@ export default function HomeDirectoriesSection() {
                   </li>
                 )
               })}
+              <li>
+                <Link href={lp('/blog')}>{t('nav.blog')}</Link>
+              </li>
             </ul>
           </div>
         </div>

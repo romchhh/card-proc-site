@@ -13,6 +13,7 @@ import {
 import { getLandingServiceImage, landingToServiceView } from '@/lib/landing-as-service'
 import { buildServiceJsonLd } from '@/lib/service-seo'
 import { buildPageMetadata } from '@/lib/seo'
+import { isIndexedLandingSlug } from '@/lib/seo-index'
 import { siteConfig } from '@/lib/site'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
@@ -38,6 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ogTitle: view.h1,
     ogImage: getLandingServiceImage(landing),
     ogImageAlt: view.h1,
+    noIndex: !isIndexedLandingSlug(landing.slug),
   })
 }
 

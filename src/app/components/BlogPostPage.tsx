@@ -4,7 +4,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 import type { BlogPost } from '@/lib/blog'
-import { formatBlogDate, getRelatedServiceSlugs, localizePost, SERVICE_LINK_ANCHORS } from '@/lib/blog'
+import {
+  formatBlogDate,
+  getRelatedLandingsForPost,
+  getRelatedServiceSlugs,
+  localizePost,
+  SERVICE_LINK_ANCHORS,
+} from '@/lib/blog'
 import { getServiceBySlug, getServiceView } from '@/lib/services'
 import { labelAnd } from '@/lib/i18n/labels'
 import { useLocale, useLocalizedPath } from '@/lib/i18n/use-locale'
@@ -24,6 +30,7 @@ export default function BlogPostPage({
   const locale = useLocale()
   const lp = useLocalizedPath()
   const view = localizePost(post, locale)
+  const relatedLandings = getRelatedLandingsForPost(post.slug, locale)
   const relatedServices = getRelatedServiceSlugs(post.slug)
     .map((slug) => {
       const service = getServiceBySlug(slug)
@@ -112,6 +119,22 @@ export default function BlogPostPage({
             ))}
             .
           </p>
+        )}
+
+        {relatedLandings.length > 0 && (
+          <nav className={styles.serviceLinks} aria-label={t('blog.relatedCatalogs')}>
+            <h2 className={styles.serviceLinksTitle}>{t('blog.relatedCatalogs')}</h2>
+            <ul className={styles.serviceLinksList}>
+              {relatedLandings.map((item) => (
+                <li key={item.path}>
+                  <Link href={lp(item.path)} className={styles.serviceLink}>
+                    <span className={styles.serviceLinkTitle}>{item.title}</span>
+                    <span className={styles.serviceLinkDesc}>{item.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
 
         {relatedServices.length > 0 && (

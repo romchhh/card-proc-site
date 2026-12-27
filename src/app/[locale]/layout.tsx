@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation'
 import LangSync from '../components/LangSync'
 import SiteHtmlShell from '../components/SiteHtmlShell'
+import JsonLdScript from '../components/seo/JsonLdScript'
 import { isValidLocale, locales, type Locale } from '@/lib/i18n/config'
+import { buildOrganizationJsonLd } from '@/lib/organization-schema'
 
 type Props = {
   children: React.ReactNode
@@ -23,6 +25,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <SiteHtmlShell locale={locale}>
+      <JsonLdScript data={buildOrganizationJsonLd(locale)} />
       <LangSync locale={locale} />
       {children}
     </SiteHtmlShell>

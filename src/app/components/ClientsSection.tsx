@@ -43,6 +43,7 @@ function ClientIcon({
         width={80}
         height={80}
         className={styles.iconImg}
+        loading="lazy"
       />
     </div>
   )

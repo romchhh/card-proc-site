@@ -254,8 +254,9 @@
     "ctaText": "Submit a request — we'll discuss rates, timelines and find the right solution for your niche. Free expert consultation.",
     "ctaButton": "Leave a request",
     "relatedServices": "Related services",
+    "relatedCatalogs": "Niches, countries and solutions",
     "inlineServicesLead": "For this task, see:",
-    "authorByline": "Author: WayOfProcessing editorial team, processing consultants. Published: {{published}}. Updated: {{updated}}. Reviewed against Stripe docs: {{reviewed}}.",
+    "authorByline": "Author: WayOfProcessing editorial team. Role: payment-processing consultants at MSM Financial Consultancy Limited. Published: {{published}}. Updated: {{updated}}. Reviewed against Stripe docs: {{reviewed}}.",
     "authorPolicy": "Editorial policy"
   },
   "contact": {
