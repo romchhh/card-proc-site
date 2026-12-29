@@ -1316,7 +1316,7 @@
       "en": {
         "meta": {
           "title": "Stripe in Estonia: OÜ Company | WayOfProcessing",
-          "description": "An OÜ via e-Residency to accept Stripe payments: timing, €265 state fee, tax only on distributed profit. 2026 data.",
+          "description": "An OÜ via e-Residency to accept Stripe payments: timing, a €265 state fee, tax only on distributed profit, and the local address requirement. 2026 data.",
           "keywords": []
         },
         "h1": "Stripe in Estonia: OÜ company and e-Residency for payments",
@@ -1682,7 +1682,7 @@
       "en": {
         "meta": {
           "title": "Stripe in Czechia: s.r.o., bank account and setup",
-          "description": "How to set up a Czech s.r.o. for Stripe: notary registration, trade licence, a bank account, VAT and limits.",
+          "description": "How to set up a Czech s.r.o. for Stripe: notary registration, a trade licence, a bank account, VAT and limits explained. 2026 data.",
           "keywords": []
         },
         "h1": "Stripe in Czechia: how to open an s.r.o. and connect payments",
@@ -1799,7 +1799,7 @@
       "ru": {
         "meta": {
           "title": "Stripe на Кипре: компания Ltd, счёт и подключение",
-          "description": "Cyprus Ltd для Stripe: UBO, кипрский банк, EU-клиенты и требования к экономическому присутствию.",
+          "description": "Cyprus Ltd для Stripe: UBO, кипрский банк, EU-клиенты, требования к экономическому присутствию и ориентир по срокам регистрации.",
           "keywords": []
         },
         "h1": "Stripe на Кипре: компания Ltd, банк и подключение",
@@ -1912,7 +1912,7 @@
       "uk": {
         "meta": {
           "title": "Stripe на Кіпрі: компанія Ltd, рахунок і підключення",
-          "description": "Cyprus Ltd для Stripe: UBO, кіпрський банк, EU-клієнти і вимоги до економічної присутності.",
+          "description": "Cyprus Ltd для Stripe: UBO, кіпрський банк, EU-клієнти, вимоги до економічної присутності та орієнтир по строках реєстрації.",
           "keywords": []
         },
         "h1": "Stripe на Кіпрі: компанія Ltd, банк і підключення",
@@ -2025,7 +2025,7 @@
       "en": {
         "meta": {
           "title": "Stripe in Cyprus: Ltd company, bank account and setup",
-          "description": "Cyprus Ltd for Stripe: UBOs, Cyprus banking, EU customers and economic substance requirements.",
+          "description": "Cyprus Ltd for Stripe: UBOs, Cyprus banking, EU customers, economic substance requirements and a typical registration timeline.",
           "keywords": []
         },
         "h1": "Stripe in Cyprus: Ltd company, bank and setup",
@@ -2144,7 +2144,7 @@
       "ru": {
         "meta": {
           "title": "Stripe в Великобритании: компания Ltd | WayOfProcessing",
-          "description": "Ltd для приёма платежей через Stripe: регистрация до 24 часов, сбор 100 £, налог 19% и 25%. Данные 2026 года.",
+          "description": "Ltd для приёма платежей через Stripe: регистрация до 24 часов, сбор 100 £, налог 19% и 25%, капитал от 1 £. Данные 2026 года.",
           "keywords": []
         },
         "h1": "Stripe в Великобритании: регистрация Ltd и подключение платежей",
@@ -2282,7 +2282,7 @@
       "uk": {
         "meta": {
           "title": "Stripe у Великій Британії: компанія Ltd | WayOfProcessing",
-          "description": "Ltd для прийому платежів через Stripe: реєстрація до 24 годин, збір 100 £, податок 19% і 25%. Дані 2026 року.",
+          "description": "Ltd для прийому платежів через Stripe: реєстрація до 24 годин, збір 100 £, податок 19% і 25%, капітал від 1 £. Дані 2026 року.",
           "keywords": []
         },
         "h1": "Stripe у Великій Британії: реєстрація Ltd і підключення платежів",
@@ -2420,7 +2420,7 @@
       "en": {
         "meta": {
           "title": "Stripe in the UK: Ltd Company | WayOfProcessing",
-          "description": "A Ltd for Stripe payments: registration within 24 hours, £100 fee, 19% and 25% tax. 2026 data.",
+          "description": "A Ltd for Stripe payments: registration within 24 hours, a £100 fee, 19% and 25% tax, and £1 minimum capital. 2026 data.",
           "keywords": []
         },
         "h1": "Stripe in the UK: Ltd registration and payment setup",
@@ -2564,7 +2564,7 @@
       "ru": {
         "meta": {
           "title": "Stripe в Гонконге: компания и счёт | WayOfProcessing",
-          "description": "Hong Kong company + банк для Stripe: substance, BR, APAC-клиенты и сроки реального онбординга.",
+          "description": "Hong Kong company + банк для Stripe: substance, BR, APAC-клиенты, сроки реального онбординга и типичные причины отказа банка.",
           "keywords": []
         },
         "h1": "Stripe в Гонконге: компания, банк и подключение платежей",
@@ -2676,7 +2676,7 @@
       "uk": {
         "meta": {
           "title": "Stripe у Гонконгу: компанія, рахунок і підключення",
-          "description": "Hong Kong company + банк для Stripe: substance, BR, APAC-клієнти і строки реального онбордингу.",
+          "description": "Hong Kong company + банк для Stripe: substance, BR, APAC-клієнти, строки реального онбордингу і типові причини відмови банку.",
           "keywords": []
         },
         "h1": "Stripe у Гонконгу: компанія, банк і підключення платежів",
@@ -2788,7 +2788,7 @@
       "en": {
         "meta": {
           "title": "Stripe in Hong Kong: company, bank account and setup",
-          "description": "Hong Kong company + bank for Stripe: substance, BR, APAC customers and real onboarding timelines.",
+          "description": "Hong Kong company + bank for Stripe: substance, BR, APAC customers, real onboarding timelines and common bank refusal reasons.",
           "keywords": []
         },
         "h1": "Stripe in Hong Kong: company, bank and payment setup",
@@ -2906,7 +2906,7 @@
       "ru": {
         "meta": {
           "title": "Stripe для SaaS и подписок | WayOfProcessing",
-          "description": "Рекуррентные платежи Stripe для SaaS: пробные периоды, 3D Secure, счета и НДС, споры по списаниям.",
+          "description": "Рекуррентные платежи Stripe для SaaS: пробные периоды, 3D Secure, счета и НДС, споры по списаниям и снижение involuntary churn.",
           "keywords": []
         },
         "h1": "Stripe для SaaS и подписок: как настроить рекуррентные платежи",
@@ -3024,7 +3024,7 @@
       "uk": {
         "meta": {
           "title": "Stripe для SaaS і підписок | WayOfProcessing",
-          "description": "Рекурентні платежі Stripe для SaaS: пробні періоди, 3D Secure, рахунки і ПДВ, спори за списаннями.",
+          "description": "Рекурентні платежі Stripe для SaaS: пробні періоди, 3D Secure, рахунки і ПДВ, спори за списаннями і зниження involuntary churn.",
           "keywords": []
         },
         "h1": "Stripe для SaaS і підписок: як налаштувати рекурентні платежі",
@@ -3142,7 +3142,7 @@
       "en": {
         "meta": {
           "title": "Stripe for SaaS and Subscriptions | WayOfProcessing",
-          "description": "Recurring Stripe payments for SaaS: free trials, 3D Secure, invoices and VAT, disputes over charges.",
+          "description": "Recurring Stripe payments for SaaS: free trials, 3D Secure, invoices and VAT, disputes over charges and cutting involuntary churn.",
           "keywords": []
         },
         "h1": "Stripe for SaaS and subscriptions: setting up recurring payments",
@@ -3266,7 +3266,7 @@
       "ru": {
         "meta": {
           "title": "Stripe для подписок: условия, списания и отмена без споров",
-          "description": "Stripe для подписок: renew, отмена, dispute rate. Как подготовить recurring billing и снизить involuntary churn.",
+          "description": "Stripe для подписок: renew, отмена, dispute rate. Как подготовить recurring billing, снизить involuntary churn и пройти проверки Stripe.",
           "keywords": []
         },
         "h1": "Stripe для подписок: повторные списания и отмена без споров",
@@ -3365,7 +3365,7 @@
       "uk": {
         "meta": {
           "title": "Stripe для підписок: списання та скасування без спорів",
-          "description": "Stripe для підписок: renew, скасування, dispute rate. Як підготувати recurring billing і знизити involuntary churn.",
+          "description": "Stripe для підписок: renew, скасування, dispute rate. Як підготувати recurring billing, знизити involuntary churn і пройти перевірки Stripe.",
           "keywords": []
         },
         "h1": "Stripe для підписок: повторні списання та скасування без спорів",
@@ -3464,7 +3464,7 @@
       "en": {
         "meta": {
           "title": "Stripe for subscriptions: terms, charges and cancellation",
-          "description": "Stripe for subscriptions: renewals, cancel UX, dispute rate. Prepare recurring billing and cut involuntary churn.",
+          "description": "Stripe for subscriptions: renewals, cancel UX, dispute rate. Prepare recurring billing, cut involuntary churn and pass Stripe reviews.",
           "keywords": []
         },
         "h1": "Stripe for subscriptions: recurring charges without disputes",
@@ -3569,7 +3569,7 @@
       "ru": {
         "meta": {
           "title": "Stripe для курсов и цифровых товаров | WayOfProcessing",
-          "description": "Оплата курсов, шаблонов и цифровых продуктов через Stripe: условия возврата, рассрочка, НДС и защита от споров.",
+          "description": "Оплата курсов, шаблонов и цифровых продуктов через Stripe: условия возврата, рассрочка, НДС, защита от споров и снижение чарджбеков.",
           "keywords": []
         },
         "h1": "Stripe для онлайн-курсов и цифровых товаров",
@@ -3691,7 +3691,7 @@
       "uk": {
         "meta": {
           "title": "Stripe для курсів і цифрових товарів | WayOfProcessing",
-          "description": "Оплата курсів, шаблонів і цифрових продуктів через Stripe: умови повернення, розстрочка, ПДВ і захист від спорів.",
+          "description": "Оплата курсів, шаблонів і цифрових продуктів через Stripe: умови повернення, розстрочка, ПДВ, захист від спорів і зниження чарджбеків.",
           "keywords": []
         },
         "h1": "Stripe для онлайн-курсів і цифрових товарів",
@@ -3941,7 +3941,7 @@
       "ru": {
         "meta": {
           "title": "Stripe для маркетплейса и Connect | WayOfProcessing",
-          "description": "Платежи на маркетплейсе через Stripe: чем Connect отличается от обычного аккаунта, проверка продавцов, риски платформы.",
+          "description": "Платежи на маркетплейсе через Stripe: чем Connect отличается от обычного аккаунта, проверка продавцов, риски платформы и выбор модели.",
           "keywords": []
         },
         "h1": "Stripe для маркетплейса: Connect или обычный аккаунт",
@@ -4177,7 +4177,7 @@
       "en": {
         "meta": {
           "title": "Stripe for Marketplaces and Connect | WayOfProcessing",
-          "description": "Marketplace payments with Stripe: how Connect differs from a standard account, seller verification and platform risks.",
+          "description": "Marketplace payments with Stripe: how Connect differs from a standard account, seller verification, platform risks and model choice.",
           "keywords": []
         },
         "h1": "Stripe for marketplaces: Connect or a standard account",
@@ -4301,7 +4301,7 @@
       "ru": {
         "meta": {
           "title": "Stripe для цифровых товаров: доставка, НДС и споры",
-          "description": "Stripe для digital goods: мгновенная доставка, antifraud, лицензии. Как снизить card testing и friendly fraud.",
+          "description": "Stripe для digital goods: мгновенная доставка, antifraud, лицензии. Как снизить card testing, friendly fraud и долю диспутов.",
           "keywords": []
         },
         "h1": "Stripe для цифровых товаров: доставка, НДС и защита от споров",
@@ -4399,7 +4399,7 @@
       "uk": {
         "meta": {
           "title": "Stripe для цифрових товарів: доставка, ПДВ і спори",
-          "description": "Stripe для digital goods: миттєва доставка, antifraud, ліцензії. Як знизити card testing і friendly fraud.",
+          "description": "Stripe для digital goods: миттєва доставка, antifraud, ліцензії. Як знизити card testing, friendly fraud і частку диспутів.",
           "keywords": []
         },
         "h1": "Stripe для цифрових товарів: доставка, ПДВ і захист від спорів",
@@ -4497,7 +4497,7 @@
       "en": {
         "meta": {
           "title": "Stripe for digital products: delivery, VAT and disputes",
-          "description": "Stripe for digital goods: instant delivery, antifraud, licenses. Cut card testing and friendly fraud risk.",
+          "description": "Stripe for digital goods: instant delivery, antifraud, licenses. Cut card testing, friendly fraud risk and the dispute rate.",
           "keywords": []
         },
         "h1": "Stripe for digital products: delivery, VAT and dispute protection",
@@ -4601,7 +4601,7 @@
       "ru": {
         "meta": {
           "title": "Stripe для gaming: что проверяют | WayOfProcessing",
-          "description": "Что Stripe проверяет у игровых проектов: внутриигровые покупки, подписки, доля споров и граница с азартными играми.",
+          "description": "Что Stripe проверяет у игровых проектов: внутриигровые покупки, подписки, доля споров, граница с азартными играми и типичные отказы.",
           "keywords": []
         },
         "h1": "Stripe для gaming: что проверяют и какие есть ограничения",
@@ -4717,7 +4717,7 @@
       "uk": {
         "meta": {
           "title": "Stripe для gaming: що перевіряють | WayOfProcessing",
-          "description": "Що Stripe перевіряє в ігрових проєктах: внутрішньоігрові покупки, підписки, частка спорів і межа з азартними іграми.",
+          "description": "Що Stripe перевіряє в ігрових проєктах: внутрішньоігрові покупки, підписки, частка спорів, межа з азартними іграми і типові відмови.",
           "keywords": []
         },
         "h1": "Stripe для gaming: що перевіряють і які є обмеження",
@@ -4833,7 +4833,7 @@
       "en": {
         "meta": {
           "title": "Stripe for Gaming: What Gets Reviewed | WayOfProcessing",
-          "description": "What Stripe reviews for game projects: in-game purchases, subscriptions, dispute rates and the line with gambling.",
+          "description": "What Stripe reviews for game projects: in-game purchases, subscriptions, dispute rates, the line with gambling and common refusals.",
           "keywords": []
         },
         "h1": "Stripe for gaming: what is reviewed and what is restricted",
@@ -5330,7 +5330,7 @@
       "ru": {
         "meta": {
           "title": "Stripe и Forex: возможно ли подключение | WayOfProcessing",
-          "description": "Forex/CFD и Stripe: лицензии, disclosures, почему retail без регулятора почти всегда отказ.",
+          "description": "Forex/CFD и Stripe: лицензии, disclosures, почему retail без регулятора почти всегда отказ, и какой стек рассматриваем вместо этого.",
           "keywords": []
         },
         "h1": "Forex и Stripe: жёсткие ограничения и честная оценка",
@@ -5433,7 +5433,7 @@
       "uk": {
         "meta": {
           "title": "Stripe і Forex: чи можливе підключення | WayOfProcessing",
-          "description": "Forex/CFD і Stripe: ліцензії, disclosures, чому retail без регулятора майже завжди відмова.",
+          "description": "Forex/CFD і Stripe: ліцензії, disclosures, чому retail без регулятора майже завжди відмова, і який стек розглядаємо натомість.",
           "keywords": []
         },
         "h1": "Forex і Stripe: жорсткі обмеження та чесна оцінка",
@@ -5536,7 +5536,7 @@
       "en": {
         "meta": {
           "title": "Stripe and Forex: Is It Possible? | WayOfProcessing",
-          "description": "Forex/CFD and Stripe: licenses, disclosures, why unregulated retail is almost always declined.",
+          "description": "Forex/CFD and Stripe: licenses, disclosures, why unregulated retail is almost always declined, and what stack we consider instead.",
           "keywords": []
         },
         "h1": "Forex and Stripe: strict limits and an honest assessment",
@@ -5645,7 +5645,7 @@
       "ru": {
         "meta": {
           "title": "Stripe для Украины: как принимать оплату | WayOfProcessing",
-          "description": "Прямое подключение Stripe в Украине недоступно. Какие варианты есть: иностранная компания, банк, первые шаги.",
+          "description": "Прямое подключение Stripe в Украине недоступно. Какие варианты есть: иностранная компания, банк, первые шаги и сроки запуска.",
           "keywords": []
         },
         "h1": "Stripe для Украины: как принимать оплату из-за границы",
@@ -5765,7 +5765,7 @@
       "uk": {
         "meta": {
           "title": "Stripe для України: як приймати оплату | WayOfProcessing",
-          "description": "Пряме підключення Stripe в Україні недоступне. Які варіанти є: іноземна компанія, банк, перші кроки.",
+          "description": "Пряме підключення Stripe в Україні недоступне. Які варіанти є: іноземна компанія, банк, перші кроки і реальні строки запуску.",
           "keywords": []
         },
         "h1": "Stripe для України: як приймати оплату з-за кордону",
@@ -5885,7 +5885,7 @@
       "en": {
         "meta": {
           "title": "Stripe for Ukraine: How to Accept Payments | WayOfProcessing",
-          "description": "Direct Stripe setup in Ukraine is not available. Your options: a foreign company, a bank, first steps.",
+          "description": "Direct Stripe setup in Ukraine is not available. Your options: a foreign company, a bank, first steps and a launch timeline.",
           "keywords": []
         },
         "h1": "Stripe for Ukraine: how to accept payments from abroad",
