@@ -797,7 +797,7 @@
       "ru": {
         "meta": {
           "title": "Процессинг Stripe под ключ | WayOfProcessing",
-          "description": "Процессинг Stripe под ключ: checkout, API, routing, CRM. Комиссия от 1.5%, точную ставку называем после оценки ниши.",
+          "description": "Процессинг Stripe под ключ: checkout, API, routing, CRM и выплаты в EUR, USD и USDT. Комиссия от 1.5%, точную ставку называем после оценки ниши.",
           "keywords": []
         },
         "lead": "Процессинг под ключ — это не «кнопка Stripe на сайте», а полноценная платёжная система: merchant-аккаунт, checkout, мониторинг, выплаты и резервный канал.",
@@ -922,7 +922,7 @@
       "en": {
         "meta": {
           "title": "Turnkey Stripe Processing | WayOfProcessing",
-          "description": "Turnkey Stripe processing: checkout, API, routing, CRM. Fees from 1.5%, exact rate after a niche review.",
+          "description": "Turnkey Stripe processing: checkout, API, routing, CRM and payouts in EUR, USD and USDT. Fees from 1.5%, exact rate after a niche review.",
           "keywords": []
         },
         "lead": "Turnkey processing is not “add a Stripe button”. It is a full payment system: merchant account, checkout, monitoring, payouts and a backup channel.",
@@ -1047,7 +1047,7 @@
       "uk": {
         "meta": {
           "title": "Процесинг Stripe під ключ | WayOfProcessing",
-          "description": "Процесинг Stripe під ключ: checkout, API, routing, CRM. Комісія від 1.5%, точну ставку називаємо після оцінки ніші.",
+          "description": "Процесинг Stripe під ключ: checkout, API, routing, CRM і виплати в EUR, USD та USDT. Комісія від 1.5%, точну ставку називаємо після оцінки ніші.",
           "keywords": []
         },
         "lead": "Процесинг під ключ — це не «кнопка Stripe на сайті», а повноцінна платіжна система: merchant-акаунт, checkout, моніторинг, виплати та резервний канал.",
