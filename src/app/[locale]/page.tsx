@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale,
     ogTitle: siteTitle(locale),
     ogImageAlt: siteTitle(locale),
+    ogImage: `/images/og/og-home-${locale}.webp`,
   })
 }
 
